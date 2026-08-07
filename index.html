@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feik_ticha | Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ПЕРЕМЕННЫЕ ТЕМ */
+    :root {
+      --bg-color: #050507;
+      --text-color: #f4f4f6;
+      --card-bg: rgba(18, 18, 23, 0.65);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover-border: rgba(255, 255, 255, 0.2);
+      --text-sub: #a1a1aa;
+      --modal-bg: #121216;
+      --input-bg: rgba(255, 255, 255, 0.04);
+      --input-border: rgba(255, 255, 255, 0.1);
+      --accent-glow: radial-gradient(circle, rgba(245, 158, 11, 0.06) 0%, rgba(56, 189, 248, 0.03) 40%, transparent 70%);
+      --btn-primary-bg: #f4f4f5;
+      --btn-primary-text: #09090b;
+      --dropdown-hover: rgba(255, 255, 255, 0.08);
+      --logo-gradient: linear-gradient(110deg, #ffffff 30%, #a1a1aa 45%, #ffffff 50%, #71717a 55%, #ffffff 70%);
+      --nav-active-bg: rgba(255, 255, 255, 0.12);
+    }
+
+    [data-theme="light"] {
+      --bg-color: #f8fafc;
+      --text-color: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(0, 0, 0, 0.08);
+      --card-hover-border: rgba(0, 0, 0, 0.2);
+      --text-sub: #64748b;
+      --modal-bg: #ffffff;
+      --input-bg: rgba(0, 0, 0, 0.04);
+      --input-border: rgba(0, 0, 0, 0.12);
+      --accent-glow: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(245, 158, 11, 0.08) 40%, transparent 70%);
+      --btn-primary-bg: #0f172a;
+      --btn-primary-text: #ffffff;
+      --dropdown-hover: rgba(0, 0, 0, 0.05);
+      --logo-gradient: linear-gradient(110deg, #0f172a 30%, #64748b 45%, #0f172a 50%, #94a3b8 55%, #0f172a 70%);
+      --nav-active-bg: rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="cyber"] {
+      --bg-color: #090014;
+      --text-color: #ffffff;
+      --card-bg: rgba(25, 10, 40, 0.7);
+      --card-border: rgba(236, 72, 153, 0.25);
+      --card-hover-border: rgba(236, 72, 153, 0.6);
+      --text-sub: #c084fc;
+      --modal-bg: #130326;
+      --input-bg: rgba(236, 72, 153, 0.06);
+      --input-border: rgba(236, 72, 153, 0.25);
+      --accent-glow: radial-gradient(circle, rgba(236, 72, 153, 0.2) 0%, rgba(168, 85, 247, 0.1) 40%, transparent 70%);
+      --btn-primary-bg: #ec4899;
+      --btn-primary-text: #ffffff;
+      --dropdown-hover: rgba(236, 72, 153, 0.15);
+      --logo-gradient: linear-gradient(110deg, #ec4899 30%, #ffffff 45%, #c084fc 50%, #ffffff 55%, #ec4899 70%);
+      --nav-active-bg: rgba(236, 72, 153, 0.2);
+    }
+
+    [data-theme="emerald"] {
+      --bg-color: #02120d;
+      --text-color: #f0fdf4;
+      --card-bg: rgba(6, 30, 22, 0.7);
+      --card-border: rgba(16, 185, 129, 0.2);
+      --card-hover-border: rgba(16, 185, 129, 0.5);
+      --text-sub: #6ee7b7;
+      --modal-bg: #042117;
+      --input-bg: rgba(16, 185, 129, 0.06);
+      --input-border: rgba(16, 185, 129, 0.25);
+      --accent-glow: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(52, 211, 153, 0.05) 40%, transparent 70%);
+      --btn-primary-bg: #10b981;
+      --btn-primary-text: #02120d;
+      --dropdown-hover: rgba(16, 185, 129, 0.15);
+      --logo-gradient: linear-gradient(110deg, #10b981 30%, #ffffff 45%, #6ee7b7 50%, #ffffff 55%, #10b981 70%);
+      --nav-active-bg: rgba(16, 185, 129, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 24px 40px 24px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100vw;
+      height: 500px;
+      background: var(--accent-glow);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* NAVBAR */
+    .header-bar {
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+      padding: 8px 16px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 99px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .brand-logo {
+      font-weight: 900;
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--logo-gradient);
+      background-size: 200% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 3.5s linear infinite;
+      user-select: none;
+      padding-left: 8px;
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    .apple-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-color);
+    }
+
+    .nav-btn.active {
+      color: #ffffff !important;
+      background: var(--nav-active-bg);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    /* DROPDOWN ТЕМ */
+    .custom-dropdown {
+      position: relative;
+      user-select: none;
+      z-index: 100;
+    }
+
+    .dropdown-btn {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-color);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dropdown-btn:hover {
+      border-color: var(--card-hover-border);
+    }
+
+    .dropdown-arrow {
+      font-size: 0.6rem;
+      transition: transform 0.25s ease;
+      opacity: 0.7;
+    }
+
+    .custom-dropdown.open .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 140px;
+      background: var(--modal-bg);
+      border: 1px solid var(--card-hover-border);
+      border-radius: 16px;
+      padding: 6px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 999;
+    }
+
+    .custom-dropdown.open .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-item {
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-color);
+      cursor: pointer;
+    }
+
+    .dropdown-item:hover {
+      background: var(--dropdown-hover);
+    }
+
+    .dropdown-item.active {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+    }
+
+    .auth-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .auth-btn {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-color);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .auth-btn-primary {
+      background: var(--btn-primary-bg);
+      border-color: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+    }
+
+    .user-profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4ade80;
+    }
+
+    .logout-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-sub);
+      cursor: pointer;
+      font-size: 0.8rem;
+      margin-left: 4px;
+    }
+
+    .logout-btn:hover {
+      color: #ef4444;
+    }
+
+    /* БЕНТО-СЕТКА */
+    .bento-grid {
+      width: 100%;
+      max-width: 1000px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text-color);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(500px circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.08), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .card:hover::before { opacity: 1; }
+    
+    .card:hover {
+      border-color: var(--card-hover-border);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-instagram, .card-tiktok, .card-youtube {
+      grid-column: span 1;
+      min-height: 190px;
+    }
+
+    .card-telegram-gold {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(45, 34, 12, 0.85) 0%, rgba(20, 15, 5, 0.95) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 30px;
+    }
+
+    .card-telegram-free {
+      grid-column: span 1;
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 30px;
+    }
+
+    .section-title {
+      grid-column: span 3;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-top: 15px;
+      margin-bottom: -5px;
+      text-align: left;
+    }
+
+    .pricing-card {
+      grid-column: span 3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .price-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+    }
+
+    .price-box:hover {
+      border-color: var(--card-hover-border);
+    }
+
+    .badge-discount {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .price-tag {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .old-price {
+      font-size: 1.05rem;
+      color: var(--text-sub);
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+
+    .new-price {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #4ade80;
+    }
+
+    .interactive-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text-color);
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .interactive-btn:hover {
+      border-color: var(--card-hover-border);
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 70px;
+      height: 70px;
+      margin-bottom: 10px;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--card-border);
+    }
+
+    .tg-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .tg-gold-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 4px 12px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+
+    .tg-free-badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 99px;
+      text-transform: uppercase;
+    }
+
+    /* БЛОК ПРОМОКОДОВ ПО ЦЕНТРУ */
+    .promo-section {
+      grid-column: span 3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 380px;
+      width: 100%;
+    }
+
+    .promo-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 40px 32px;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .promo-card h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .promo-card p {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 24px;
+    }
+
+    .promo-input-group {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .promo-input {
+      flex: 1;
+      padding: 14px 18px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 16px;
+      color: var(--text-color);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .promo-input:focus {
+      border-color: var(--card-hover-border);
+    }
+
+    .promo-btn {
+      padding: 14px 22px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: none;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* АДАПТИВНОСТЬ */
+    @media (max-width: 850px) {
+      .apple-nav { display: none; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .card-instagram, .card-tiktok, .card-youtube,
+      .card-telegram-gold, .card-telegram-free,
+      .section-title, .pricing-card, .promo-section {
+        grid-column: span 1 !important;
+      }
+      .pricing-card { grid-template-columns: 1fr; }
+      .promo-input-group { flex-direction: column; }
+    }
+
+    /* МОДАЛЬНЫЕ ОКНА */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1000;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-box {
+      background: var(--modal-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 32px;
+      width: 90%;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .modal-box h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 6px; }
+    .modal-box p { font-size: 0.85rem; color: var(--text-sub); margin-bottom: 20px; }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 14px;
+      color: var(--text-color);
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    .input-hint {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      margin-top: -6px;
+      margin-bottom: 14px;
+      display: block;
+      line-height: 1.3;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-text);
+      border: none;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--input-bg);
+      border: none;
+      color: var(--text-sub);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .modal-switch-text {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      text-align: center;
+    }
+
+    .modal-switch-link {
+      color: var(--text-color);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="header-bar">
+    <div class="brand-logo">Feik_ticha</div>
+    
+    <nav class="apple-nav">
+      <button class="nav-btn active" onclick="filterCategory('all', this)">Главная</button>
+      <button class="nav-btn" onclick="filterCategory('socials', this)">Соцсети</button>
+      <button class="nav-btn" onclick="filterCategory('vip', this)">VIP Клуб</button>
+      <button class="nav-btn" onclick="filterCategory('lessons', this)">Абонементы</button>
+      <button class="nav-btn" onclick="filterCategory('promo', this)">Промокоды</button>
+    </nav>
+
+    <div class="header-right">
+      <div class="custom-dropdown" id="themeDropdown">
+        <button class="dropdown-btn" onclick="toggleDropdown()">
+          <span id="currentThemeText">🌙 Dark</span>
+          <span class="dropdown-arrow">▼</span>
+        </button>
+
+        <div class="dropdown-menu">
+          <div class="dropdown-item active" onclick="selectTheme('dark', '🌙 Dark', this)">🌙 Dark</div>
+          <div class="dropdown-item" onclick="selectTheme('light', '☀️ Light', this)">☀️ Light</div>
+          <div class="dropdown-item" onclick="selectTheme('cyber', '🔮 Cyber', this)">🔮 Cyber</div>
+          <div class="dropdown-item" onclick="selectTheme('emerald', '🌲 Emerald', this)">🌲 Emerald</div>
+        </div>
+      </div>
+
+      <div class="auth-group" id="authGroup">
+        <button class="auth-btn" onclick="openAuthModal('login')">Войти</button>
+        <button class="auth-btn auth-btn-primary" onclick="openAuthModal('register')">Создать</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BENTO СЕТКА -->
+  <div class="bento-grid">
+
+    <!-- Instagram -->
+    <a href="https://instagram.com" target="_blank" class="card card-instagram item-socials">
+      <div class="avatar-wrapper">
+        <img src="photo.jpg" alt="Feik_ticha Profile" class="avatar-img" onerror="this.src='https://via.placeholder.com/150/18181b/ffffff?text=FEIK'">
+      </div>
+      <h2 style="font-size: 1.05rem;">Instagram</h2>
+    </a>
+
+    <!-- TikTok -->
+    <a href="https://tiktok.com" target="_blank" class="card card-tiktok item-socials">
+      <div style="font-size: 2.2rem; margin-bottom: 10px;">📱</div>
+      <h2 style="font-size: 1.05rem;">TikTok</h2>
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://youtube.com" target="_blank" class="card card-youtube item-socials">
+      <div style="font-size: 2.2rem; margin-bottom: 10px;">▶️</div>
+      <h2 style="font-size: 1.05rem;">YouTube</h2>
+    </a>
+
+    <!-- VIP Telegram -->
+    <div class="card card-telegram-gold item-vip" onclick="handleProtectedAction()">
+      <div class="tg-info">
+        <span class="tg-gold-badge">VIP Club</span>
+        <h2 style="font-size: 1.15rem; font-weight: 700; color: #fbbf24; margin-top: 4px;">VIP Telegram</h2>
+      </div>
+      <div style="font-size: 2rem;">👑</div>
+    </div>
+
+    <!-- Основной Telegram -->
+    <a href="https://t.me/" target="_blank" class="card card-telegram-free item-vip">
+      <div class="tg-info">
+        <span class="tg-free-badge">Бесплатный</span>
+        <h2 style="font-size: 1.05rem; font-weight: 700; margin-top: 4px;">Основной TG</h2>
+      </div>
+      <div style="font-size: 1.8rem;">💬</div>
+    </a>
+
+    <!-- СЕКЦИЯ АБОНЕМЕНТОВ -->
+    <div class="section-title item-lessons">
+      🎓 Индивидуальное обучение
+    </div>
+
+    <div class="pricing-card item-lessons">
+      
+      <!-- 2 урока -->
+      <div class="price-box">
+        <span class="badge-discount">Скидка -25%</span>
+        <div>
+          <h3 style="font-size: 1.1rem; font-weight: 700;">Пакет «2 Урока»</h3>
+          <p style="font-size: 0.8rem; color: var(--text-sub); margin-top: 4px;">Персональный разбор ваших эдитов, фишки монтажа и постановка стиля.</p>
+        </div>
+
+        <div class="price-tag">
+          <span class="old-price">16 000 ₽</span>
+          <span class="new-price">12 000 ₽</span>
+        </div>
+
+        <button class="interactive-btn" onclick="handleProtectedAction()">Записаться на уроки</button>
+      </div>
+
+      <!-- Интенсив -->
+      <div class="price-box">
+        <span class="badge-discount">Выгода 6 000 ₽</span>
+        <div>
+          <h3 style="font-size: 1.1rem; font-weight: 700;">Пакет «Интенсив»</h3>
+          <p style="font-size: 0.8rem; color: var(--text-sub); margin-top: 4px;">4 урока + полное ведение вашего проекта и помощь в монетизации.</p>
+        </div>
+
+        <div class="price-tag">
+          <span class="old-price">25 000 ₽</span>
+          <span class="new-price">19 000 ₽</span>
+        </div>
+
+        <button class="interactive-btn" onclick="handleProtectedAction()">Забронировать место</button>
+      </div>
+
+    </div>
+
+    <!-- СЕКЦИЯ ПРОМОКОДОВ (ПО ЦЕНТРУ) -->
+    <div class="promo-section item-promo" style="display: none;">
+      <div class="promo-card">
+        <div style="font-size: 2.2rem; margin-bottom: 12px;">🎟️</div>
+        <h2>Активация промокода</h2>
+        <p>Введите секретный промокод для получения скидки на уроки или VIP-доступ.</p>
+        
+        <div class="promo-input-group">
+          <input type="text" placeholder="ВВЕДИТЕ ПРОМОКОД" class="promo-input" id="promoInput">
+          <button class="promo-btn" onclick="applyPromo()">Применить</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ЕДИНАЯ МОДАЛКА АВТОРИЗАЦИИ И РЕГИСТРАЦИИ -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeAuthModal()">✕</button>
+      
+      <h3 id="modalTitle">Создать аккаунт</h3>
+      <p id="modalDesc">Придумайте никнейм и пароль для доступа к платформе.</p>
+      
+      <input type="text" placeholder="Никнейм" class="input-field" id="usernameInput">
+      <input type="password" placeholder="Пароль" class="input-field" id="userPassword">
+      <span class="input-hint">Пароль должен содержать от 8 до 28 символов, включая буквы и цифры.</span>
+      
+      <button class="submit-btn" id="modalSubmitBtn" onclick="processAuth()">Создать аккаунт</button>
+
+      <div class="modal-switch-text" id="modalSwitchContainer">
+        Уже есть аккаунт? <span class="modal-switch-link" onclick="openAuthModal('login')">Войти</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ПОДПИСКИ -->
+  <div class="modal-overlay" id="subModal">
+    <div class="modal-box" style="text-align: center;">
+      <button class="close-modal" onclick="closeSubModal()">✕</button>
+      <div style="font-size: 2.5rem; margin-bottom: 12px;">👑</div>
+      <h3 style="color: #fbbf24;">Доступ ограничен</h3>
+      <p>Вы вошли в аккаунт! Чтобы получить доступ к VIP-клубу или индивидуальным урокам, перейдите к оплате.</p>
+      
+      <a href="https://t.me/" target="_blank" style="text-decoration: none;">
+        <button class="submit-btn" style="background: #fbbf24; color: #09090b;">Оформить подписку</button>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    let currentUser = null;
+    let currentAuthMode = 'register';
+
+    // Проверка сохраненного пользователя при загрузке страницы
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedUser = localStorage.getItem('feik_ticha_user');
+      if (savedUser) {
+        currentUser = savedUser;
+        renderUserInterface();
+      }
+    });
+
+    function renderUserInterface() {
+      const authGroup = document.getElementById('authGroup');
+      if (currentUser) {
+        authGroup.innerHTML = `
+          <div class="user-profile-badge">
+            <span>✓ ${currentUser}</span>
+            <button class="logout-btn" onclick="logout()" title="Выйти">✕</button>
+          </div>
+        `;
+      } else {
+        authGroup.innerHTML = `
+          <button class="auth-btn" onclick="openAuthModal('login')">Войти</button>
+          <button class="auth-btn auth-btn-primary" onclick="openAuthModal('register')">Создать</button>
+        `;
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('feik_ticha_user');
+      currentUser = null;
+      renderUserInterface();
+    }
+
+    function filterCategory(category, btnElement) {
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+
+      const socials = document.querySelectorAll('.item-socials');
+      const vip = document.querySelectorAll('.item-vip');
+      const lessons = document.querySelectorAll('.item-lessons');
+      const promo = document.querySelectorAll('.item-promo');
+
+      if (category === 'all') {
+        socials.forEach(el => el.style.display = 'flex');
+        vip.forEach(el => el.style.display = 'flex');
+        lessons.forEach(el => el.style.display = el.classList.contains('pricing-card') ? 'grid' : 'block');
+        promo.forEach(el => el.style.display = 'none');
+      } else if (category === 'socials') {
+        socials.forEach(el => el.style.display = 'flex');
+        vip.forEach(el => el.style.display = 'none');
+        lessons.forEach(el => el.style.display = 'none');
+        promo.forEach(el => el.style.display = 'none');
+      } else if (category === 'vip') {
+        socials.forEach(el => el.style.display = 'none');
+        vip.forEach(el => el.style.display = 'flex');
+        lessons.forEach(el => el.style.display = 'none');
+        promo.forEach(el => el.style.display = 'none');
+      } else if (category === 'lessons') {
+        socials.forEach(el => el.style.display = 'none');
+        vip.forEach(el => el.style.display = 'none');
+        lessons.forEach(el => el.style.display = el.classList.contains('pricing-card') ? 'grid' : 'block');
+        promo.forEach(el => el.style.display = 'none');
+      } else if (category === 'promo') {
+        socials.forEach(el => el.style.display = 'none');
+        vip.forEach(el => el.style.display = 'none');
+        lessons.forEach(el => el.style.display = 'none');
+        promo.forEach(el => el.style.display = 'flex');
+      }
+    }
+
+    function toggleDropdown() {
+      document.getElementById('themeDropdown').classList.toggle('open');
+    }
+
+    function selectTheme(themeKey, label, element) {
+      document.getElementById('currentThemeText').textContent = label;
+      document.querySelectorAll('.dropdown-item').forEach(el => el.classList.remove('active'));
+      element.classList.add('active');
+      document.getElementById('themeDropdown').classList.remove('open');
+
+      if (themeKey === 'dark') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', themeKey);
+      }
+    }
+
+    window.addEventListener('click', (e) => {
+      const dropdown = document.getElementById('themeDropdown');
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove('open');
+      }
+    });
+
+    document.querySelectorAll('.card, .price-box, .promo-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    function openAuthModal(mode) {
+      currentAuthMode = mode;
+      const title = document.getElementById('modalTitle');
+      const desc = document.getElementById('modalDesc');
+      const btn = document.getElementById('modalSubmitBtn');
+      const switchContainer = document.getElementById('modalSwitchContainer');
+
+      if (mode === 'register') {
+        title.textContent = 'Создать аккаунт';
+        desc.textContent = 'Придумайте никнейм и пароль для доступа к платформе.';
+        btn.textContent = 'Создать аккаунт';
+        switchContainer.innerHTML = 'Уже есть аккаунт? <span class="modal-switch-link" onclick="openAuthModal(\'login\')">Войти</span>';
+      } else {
+        title.textContent = 'Вход в аккаунт';
+        desc.textContent = 'Введите ваш никнейм и пароль.';
+        btn.textContent = 'Войти';
+        switchContainer.innerHTML = 'Ещё нет аккаунта? <span class="modal-switch-link" onclick="openAuthModal(\'register\')">Создать</span>';
+      }
+
+      document.getElementById('authModal').classList.add('active');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('active');
+    }
+
+    function closeSubModal() {
+      document.getElementById('subModal').classList.remove('active');
+    }
+
+    function validatePassword(password) {
+      // От 8 до 28 символов
+      if (password.length < 8 || password.length > 28) {
+        return 'Длина пароля должна быть от 8 до 28 символов!';
+      }
+      // Должен содержать хотя бы одну букву
+      if (!/[a-zA-Zа-яА-Я]/.test(password)) {
+        return 'Пароль должен содержать хотя бы одну букву!';
+      }
+      // Должен содержать хотя бы одну цифру
+      if (!/[0-9]/.test(password)) {
+        return 'Пароль должен содержать хотя бы одну цифру!';
+      }
+      return null;
+    }
+
+    function processAuth() {
+      const username = document.getElementById('usernameInput').value.trim();
+      const pass = document.getElementById('userPassword').value;
+
+      if (!username) {
+        alert('Введите никнейм!');
+        return;
+      }
+
+      const passError = validatePassword(pass);
+      if (passError) {
+        alert(passError);
+        return;
+      }
+
+      // Сохраняем сессию
+      currentUser = username;
+      localStorage.setItem('feik_ticha_user', username);
+      
+      renderUserInterface();
+      closeAuthModal();
+
+      // Очищаем поля
+      document.getElementById('usernameInput').value = '';
+      document.getElementById('userPassword').value = '';
+    }
+
+    function handleProtectedAction() {
+      if (!currentUser) {
+        openAuthModal('register');
+      } else {
+        document.getElementById('subModal').classList.add('active');
+      }
+    }
+
+    function applyPromo() {
+      const val = document.getElementById('promoInput').value.trim();
+      if (!val) {
+        alert('Введите промокод!');
+      } else {
+        alert(`Промокод "${val}" отправлен на проверку.`);
+      }
+    }
+  </script>
+</body>
+</html>
+
