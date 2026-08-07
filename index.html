@@ -826,7 +826,7 @@
     </a>
 
     <!-- VIP Telegram -->
-    <div class="card card-telegram-gold item-vip" onclick="handleProtectedAction()">
+    <div class="card card-telegram-gold item-vip" onclick="handleProtectedAction('vip')">
       <div class="tg-info">
         <span class="tg-gold-badge">VIP Club</span>
         <h2 style="font-size: 1.15rem; font-weight: 700; color: #fbbf24; margin-top: 4px;">VIP Telegram</h2>
@@ -863,7 +863,7 @@
           <span class="new-price">12 000 ₽</span>
         </div>
 
-        <button class="interactive-btn" onclick="handleProtectedAction()">Записаться на уроки</button>
+        <button class="interactive-btn" onclick="handleProtectedAction('lessons')">Записаться на уроки</button>
       </div>
 
       <!-- Интенсив -->
@@ -879,7 +879,7 @@
           <span class="new-price">19 000 ₽</span>
         </div>
 
-        <button class="interactive-btn" onclick="handleProtectedAction()">Забронировать место</button>
+        <button class="interactive-btn" onclick="handleProtectedAction('lessons')">Забронировать место</button>
       </div>
 
     </div>
@@ -920,16 +920,16 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА ПОДПИСКИ -->
+  <!-- ДИНАМИЧЕСКАЯ МОДАЛКА ПОДПИСКИ / ЗАПИСИ НА УРОКИ -->
   <div class="modal-overlay" id="subModal">
     <div class="modal-box" style="text-align: center;">
       <button class="close-modal" onclick="closeSubModal()">✕</button>
-      <div style="font-size: 2.5rem; margin-bottom: 12px;">👑</div>
-      <h3 style="color: #fbbf24;">Доступ ограничен</h3>
-      <p>Вы вошли в аккаунт! Чтобы получить доступ к VIP-клубу или индивидуальным урокам, перейдите к оплате.</p>
+      <div style="font-size: 2.5rem; margin-bottom: 12px;" id="subModalIcon">👑</div>
+      <h3 style="color: #fbbf24;" id="subModalTitle">Доступ ограничен</h3>
+      <p id="subModalDesc">Вы вошли в аккаунт! Чтобы получить доступ к VIP-клубу, перейдите к оплате.</p>
       
       <a href="https://t.me/" target="_blank" style="text-decoration: none;">
-        <button class="submit-btn" style="background: #fbbf24; color: #09090b;">Оформить подписку</button>
+        <button class="submit-btn" style="background: #fbbf24; color: #09090b;" id="subModalBtn">Оформить подписку</button>
       </a>
     </div>
   </div>
@@ -1107,10 +1107,28 @@
       document.getElementById('userPassword').value = '';
     }
 
-    function handleProtectedAction() {
+    // ИСПРАВЛЕННАЯ ФУНКЦИЯ: Текст подстраивается под тип действия
+    function handleProtectedAction(actionType) {
       if (!currentUser) {
         openAuthModal('register');
       } else {
+        const titleEl = document.getElementById('subModalTitle');
+        const descEl = document.getElementById('subModalDesc');
+        const btnEl = document.getElementById('subModalBtn');
+        const iconEl = document.getElementById('subModalIcon');
+
+        if (actionType === 'vip') {
+          iconEl.textContent = '👑';
+          titleEl.textContent = 'Доступ ограничен';
+          descEl.textContent = 'Вы вошли в аккаунт! Чтобы получить доступ к закрытому VIP-клубу, перейдите к оформлению подписки.';
+          btnEl.textContent = 'Оформить VIP-подписку';
+        } else if (actionType === 'lessons') {
+          iconEl.textContent = '🎓';
+          titleEl.textContent = 'Запись на обучение';
+          descEl.textContent = 'Вы вошли в аккаунт! Для зачисления на индивидуальный курс и выбора времени свяжитесь с нами.';
+          btnEl.textContent = 'Забронировать место';
+        }
+
         document.getElementById('subModal').classList.add('active');
       }
     }
