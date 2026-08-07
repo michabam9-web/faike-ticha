@@ -169,6 +169,7 @@
       border-radius: 99px;
       cursor: pointer;
       transition: all 0.2s ease;
+      white-space: nowrap;
     }
 
     .nav-btn:hover {
@@ -281,6 +282,7 @@
       font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .auth-btn-primary {
@@ -584,17 +586,88 @@
       white-space: nowrap;
     }
 
-    /* АДАПТИВНОСТЬ */
+    /* АДАПТИВНОСТЬ ДЛЯ СМАРТФОНОВ И ПЛАНШЕТОВ */
     @media (max-width: 850px) {
-      .apple-nav { display: none; }
-      .bento-grid { grid-template-columns: 1fr; }
+      body {
+        padding: 12px 12px 30px 12px;
+      }
+
+      .header-bar {
+        flex-direction: column;
+        gap: 12px;
+        border-radius: 24px;
+        padding: 12px 14px;
+        margin-bottom: 20px;
+      }
+
+      .brand-logo {
+        padding-left: 0;
+      }
+
+      /* Мобильная навигация: прокручиваемая свайпом полоса */
+      .apple-nav {
+        display: flex;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        justify-content: flex-start;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .apple-nav::-webkit-scrollbar {
+        display: none;
+      }
+
+      .header-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .bento-grid { 
+        grid-template-columns: 1fr; 
+        gap: 14px;
+      }
+
       .card-instagram, .card-tiktok, .card-youtube,
       .card-telegram-gold, .card-telegram-free,
       .section-title, .pricing-card, .promo-section {
         grid-column: span 1 !important;
       }
-      .pricing-card { grid-template-columns: 1fr; }
-      .promo-input-group { flex-direction: column; }
+
+      .card-instagram, .card-tiktok, .card-youtube {
+        min-height: 150px;
+      }
+
+      .card-telegram-gold, .card-telegram-free {
+        padding: 20px;
+      }
+
+      .pricing-card { 
+        grid-template-columns: 1fr; 
+        gap: 14px;
+      }
+
+      .price-box {
+        padding: 20px;
+      }
+
+      .badge-discount {
+        top: 16px;
+        right: 16px;
+        font-size: 0.65rem;
+      }
+
+      .promo-card {
+        padding: 24px 18px;
+      }
+
+      .promo-input-group { 
+        flex-direction: column; 
+      }
+
+      .promo-btn {
+        width: 100%;
+      }
     }
 
     /* МОДАЛЬНЫЕ ОКНА */
@@ -997,15 +1070,12 @@
     }
 
     function validatePassword(password) {
-      // От 8 до 28 символов
       if (password.length < 8 || password.length > 28) {
         return 'Длина пароля должна быть от 8 до 28 символов!';
       }
-      // Должен содержать хотя бы одну букву
       if (!/[a-zA-Zа-яА-Я]/.test(password)) {
         return 'Пароль должен содержать хотя бы одну букву!';
       }
-      // Должен содержать хотя бы одну цифру
       if (!/[0-9]/.test(password)) {
         return 'Пароль должен содержать хотя бы одну цифру!';
       }
@@ -1027,14 +1097,12 @@
         return;
       }
 
-      // Сохраняем сессию
       currentUser = username;
       localStorage.setItem('feik_ticha_user', username);
       
       renderUserInterface();
       closeAuthModal();
 
-      // Очищаем поля
       document.getElementById('usernameInput').value = '';
       document.getElementById('userPassword').value = '';
     }
