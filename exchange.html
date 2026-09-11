@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обмен · Crypto Wallet</title>
+
+<style>
+:root {
+  --bg: #f3f5f7;
+  --card: #ffffff;
+  --card2: #edf1f4;
+  --text: #111820;
+  --muted: #7c8792;
+  --border: #dfe5ea;
+  --green: #16c784;
+  --red: #ef5350;
+  --shadow: 0 12px 32px rgba(20,35,50,.09);
+}
+
+[data-theme="dark"] {
+  --bg: #0b0e11;
+  --card: #151a20;
+  --card2: #1e252c;
+  --text: #f4f7fa;
+  --muted: #98a3ad;
+  --border: #2a333c;
+  --green: #16c784;
+  --red: #ff5c5c;
+  --shadow: 0 12px 32px rgba(0,0,0,.28);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  background: var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  max-width: 570px;
+  min-height: 100vh;
+  margin: 0 auto;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter: blur(15px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: #06130e;
+  background: var(--green);
+  font-weight: 900;
+}
+
+.brand-title {
+  font-size: 18px;
+  font-weight: 850;
+}
+
+.brand-subtitle {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.top-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--card);
+  font-size: 17px;
+}
+
+main {
+  padding: 16px;
+  padding-bottom: 105px;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.back-button {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--card);
+  font-size: 19px;
+  text-decoration: none;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.page-subtitle {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.exchange-card {
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.form-label {
+  display: block;
+  margin: 14px 0 7px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.amount-row {
+  display: grid;
+  grid-template-columns: 1fr 145px;
+  gap: 8px;
+}
+
+.amount-input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  outline: none;
+  color: var(--text);
+  background: var(--card2);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.amount-input:focus {
+  border-color: var(--green);
+}
+
+.custom-select {
+  position: relative;
+}
+
+.select-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 51px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  color: var(--text);
+  background: var(--card2);
+  text-align: left;
+}
+
+.select-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.select-content img,
+.select-option img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.select-menu {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  display: none;
+  max-height: 235px;
+  overflow-y: auto;
+  margin-top: 6px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.custom-select.open .select-menu {
+  display: block;
+}
+
+.select-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--text);
+  background: transparent;
+  text-align: left;
+}
+
+.select-option:hover {
+  background: var(--card2);
+}
+
+.swap-button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin: 16px auto 2px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--green);
+  background: var(--card2);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.rate-box {
+  padding: 13px;
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--muted);
+  background: var(--card2);
+  text-align: center;
+  font-size: 13px;
+}
+
+.rate-box strong {
+  color: var(--text);
+}
+
+.exchange-button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 17px;
+  border: 0;
+  border-radius: 14px;
+  color: #06130e;
+  background: var(--green);
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.exchange-button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.info-card {
+  padding: 16px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.info-title {
+  font-size: 15px;
+  font-weight: 850;
+}
+
+.info-text {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.preview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.preview-row:last-child {
+  border-bottom: 0;
+}
+
+.preview-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.preview-value {
+  text-align: right;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 27px;
+  left: 16px;
+  z-index: 100;
+  max-width: 520px;
+  margin: auto;
+  padding: 13px 15px;
+  border-radius: 14px;
+  color: #fff;
+  background: #202a33;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: .2s;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:430px) {
+  .amount-row {
+    grid-template-columns: 1fr 125px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">₿</div>
+
+      <div>
+        <div class="brand-title">Crypto Wallet</div>
+        <div class="brand-subtitle">Обмен активов</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-button" id="themeButton">☾</button>
+      <button class="icon-button" id="refreshButton">↻</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-heading">
+      <a class="back-button" href="index.html">←</a>
+
+      <div>
+        <div class="page-title">Обмен</div>
+        <div class="page-subtitle">
+          Конвертация одной монеты в другую
+        </div>
+      </div>
+    </div>
+
+    <section class="exchange-card">
+      <label class="form-label">Отправляете</label>
+
+      <div class="amount-row">
+        <input
+          class="amount-input"
+          id="fromAmount"
+          type="number"
+          min="0"
+          step="any"
+          value="0.1"
+        >
+
+        <div class="custom-select" id="fromSelect">
+          <button class="select-button" type="button"></button>
+          <div class="select-menu"></div>
+        </div>
+      </div>
+
+      <button class="swap-button" id="swapButton" type="button">
+        ⇅
+      </button>
+
+      <label class="form-label">Получаете</label>
+
+      <div class="amount-row">
+        <input
+          class="amount-input"
+          id="toAmount"
+          type="text"
+          readonly
+          value="—"
+        >
+
+        <div class="custom-select" id="toSelect">
+          <button class="select-button" type="button"></button>
+          <div class="select-menu"></div>
+        </div>
+      </div>
+
+      <div class="rate-box" id="rateBox">
+        Загрузка курса…
+      </div>
+
+      <button class="exchange-button" id="exchangeButton">
+        Обменять
+      </button>
+    </section>
+
+    <section class="info-card">
+      <div class="info-title">Параметры обмена</div>
+
+      <div class="preview-row">
+        <div class="preview-label">Курс</div>
+        <div class="preview-value" id="previewRate">—</div>
+      </div>
+
+      <div class="preview-row">
+        <div class="preview-label">Комиссия симуляции</div>
+        <div class="preview-value">0.25%</div>
+      </div>
+
+      <div class="preview-row">
+        <div class="preview-label">Статус</div>
+        <div class="preview-value positive">Доступно</div>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <div class="info-title">Как это работает</div>
+      <div class="info-text">
+        Обмен выполняется внутри демонстрационного кошелька.
+        Реальная транзакция в блокчейн не отправляется.
+        Сумма списывается с одной монеты и добавляется к другой.
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const RATES_KEY = "crypto_wallet_rates_v1";
+const THEME_KEY = "crypto_wallet_theme_v1";
+const WALLET_KEY = "crypto_wallet_github_pages_v1";
+
+const COINS = [
+  {id:"bitcoin",symbol:"BTC",name:"Bitcoin",icon:"icons/BTC.png"},
+  {id:"ethereum",symbol:"ETH",name:"Ethereum",icon:"icons/ETH.png"},
+  {id:"tether",symbol:"USDT",name:"Tether",icon:"icons/USDT.png"},
+  {id:"binancecoin",symbol:"BNB",name:"BNB",icon:"icons/BNB.png"},
+  {id:"solana",symbol:"SOL",name:"Solana",icon:"icons/SOL.png"},
+  {id:"ripple",symbol:"XRP",name:"XRP",icon:"icons/XRP.png"},
+  {id:"usd-coin",symbol:"USDC",name:"USD Coin",icon:"icons/USDC.png"},
+  {id:"cardano",symbol:"ADA",name:"Cardano",icon:"icons/ADA.png"},
+  {id:"tron",symbol:"TRX",name:"TRON",icon:"icons/TRX.png"}
+];
+
+let rates = {};
+let walletData = null;
+let fromSymbol = "BTC";
+let toSymbol = "ETH";
+let fromSelector = null;
+let toSelector = null;
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.classList.add("visible");
+
+  setTimeout(() => {
+    toast.classList.remove("visible");
+  },2600);
+}
+
+function formatPrice(value){
+  const number = Number(value || 0);
+
+  if(!number){
+    return "—";
+  }
+
+  return number.toLocaleString("en-US",{
+    style:"currency",
+    currency:"USD",
+    maximumFractionDigits:number >= 1 ? 4 : 8
+  });
+}
+
+function formatAmount(value,symbol){
+  const number = Number(value || 0);
+
+  if(symbol === "USDT" || symbol === "USDC"){
+    return number.toFixed(2);
+  }
+
+  if(number >= 1){
+    return number.toFixed(6);
+  }
+
+  return number.toFixed(8);
+}
+
+function getCoin(symbol){
+  return COINS.find(coin => coin.symbol === symbol);
+}
+
+function loadWallet(){
+  try{
+    walletData = JSON.parse(
+      localStorage.getItem(WALLET_KEY) || "null"
+    );
+  }catch{
+    walletData = null;
+  }
+
+  if(!walletData){
+    walletData = {
+      balances:{
+        main:{},
+        trade:{},
+        cold:{}
+      },
+      transactions:[]
+    };
+  }
+
+  if(!walletData.balances){
+    walletData.balances = {
+      main:{},
+      trade:{},
+      cold:{}
+    };
+  }
+
+  if(!walletData.balances.main){
+    walletData.balances.main = {};
+  }
+}
+
+function saveWallet(){
+  localStorage.setItem(
+    WALLET_KEY,
+    JSON.stringify(walletData)
+  );
+}
+
+function applyTheme(){
+  const theme =
+    localStorage.getItem(THEME_KEY) || "dark";
+
+  document.documentElement.dataset.theme = theme;
+
+  document.getElementById("themeButton").textContent =
+    theme === "dark" ? "☀" : "☾";
+}
+
+function setupSelector(rootId,initial,callback){
+  const root = document.getElementById(rootId);
+  const button = root.querySelector(".select-button");
+  const menu = root.querySelector(".select-menu");
+
+  let value = initial;
+
+  function renderButton(){
+    const coin = getCoin(value);
+
+    button.innerHTML = `
+      <span class="select-content">
+        <img src="${coin.icon}" alt="">
+        <span>${coin.symbol}</span>
+      </span>
+      <span>⌄</span>
+    `;
+  }
+
+  menu.innerHTML = COINS.map(coin => `
+    <button
+      class="select-option"
+      type="button"
+      data-symbol="${coin.symbol}"
+    >
+      <img src="${coin.icon}" alt="">
+      <span>${coin.name} (${coin.symbol})</span>
+    </button>
+  `).join("");
+
+  menu.querySelectorAll(".select-option").forEach(option => {
+    option.addEventListener("click",() => {
+      value = option.dataset.symbol;
+      renderButton();
+      root.classList.remove("open");
+      callback(value);
+      calculateExchange();
+    });
+  });
+
+  button.addEventListener("click",() => {
+    document.querySelectorAll(".custom-select").forEach(item => {
+      if(item !== root){
+        item.classList.remove("open");
+      }
+    });
+
+    root.classList.toggle("open");
+  });
+
+  renderButton();
+
+  return {
+    get:() => value,
+    set:next => {
+      value = next;
+      renderButton();
+    }
+  };
+}
+
+function getRate(symbol){
+  return Number(rates[symbol] || 0);
+}
+
+function calculateExchange(){
+  const amount =
+    Number(document.getElementById("fromAmount").value) || 0;
+
+  const fromPrice = getRate(fromSymbol);
+  const toPrice = getRate(toSymbol);
+
+  const output = fromPrice > 0 && toPrice > 0
+    ? amount * fromPrice / toPrice * 0.9975
+    : 0;
+
+  document.getElementById("toAmount").value =
+    output > 0
+      ? formatAmount(output,toSymbol)
+      : "—";
+
+  if(fromPrice > 0 && toPrice > 0){
+    const oneUnit = fromPrice / toPrice;
+
+    document.getElementById("rateBox").innerHTML = `
+      1 ${fromSymbol} ≈
+      <strong>${formatAmount(oneUnit,toSymbol)} ${toSymbol}</strong>
+    `;
+
+    document.getElementById("previewRate").textContent =
+      `1 ${fromSymbol} ≈ ${formatAmount(oneUnit,toSymbol)} ${toSymbol}`;
+  }else{
+    document.getElementById("rateBox").textContent =
+      "Курс ещё не загружен";
+
+    document.getElementById("previewRate").textContent =
+      "—";
+  }
+}
+
+function swapCoins(){
+  const previousFrom = fromSymbol;
+
+  fromSymbol = toSymbol;
+  toSymbol = previousFrom;
+
+  fromSelector.set(fromSymbol);
+  toSelector.set(toSymbol);
+
+  calculateExchange();
+}
+
+function getCurrentWallet(){
+  return walletData.balances.main || {};
+}
+
+function completeExchange(){
+  const amount =
+    Number(document.getElementById("fromAmount").value) || 0;
+
+  if(amount <= 0){
+    showToast("Введите сумму обмена");
+    return;
+  }
+
+  if(fromSymbol === toSymbol){
+    showToast("Выберите разные монеты");
+    return;
+  }
+
+  const wallet = getCurrentWallet();
+  const available = Number(wallet[fromSymbol] || 0);
+
+  if(amount > available){
+    showToast(
+      `Недостаточно средств ${fromSymbol}`
+    );
+    return;
+  }
+
+  const fromPrice = getRate(fromSymbol);
+  const toPrice = getRate(toSymbol);
+
+  if(!fromPrice || !toPrice){
+    showToast("Курс ещё не загружен");
+    return;
+  }
+
+  const received =
+    amount * fromPrice / toPrice * 0.9975;
+
+  wallet[fromSymbol] = available - amount;
+  wallet[toSymbol] =
+    Number(wallet[toSymbol] || 0) + received;
+
+  walletData.transactions =
+    walletData.transactions || [];
+
+  walletData.transactions.push({
+    type:"exchange",
+    fromSymbol,
+    toSymbol,
+    amount,
+    received,
+    date:new Date().toISOString()
+  });
+
+  saveWallet();
+
+  document.getElementById("fromAmount").value =
+    "0.1";
+
+  calculateExchange();
+
+  showToast(
+    `Обмен выполнен: ${formatAmount(received,toSymbol)} ${toSymbol}`
+  );
+}
+
+async function loadRates(){
+  const saved = localStorage.getItem(RATES_KEY);
+
+  if(saved){
+    try{
+      rates = JSON.parse(saved);
+      calculateExchange();
+    }catch{
+      rates = {};
+    }
+  }
+
+  try{
+    const ids = COINS.map(coin => coin.id).join(",");
+
+    const response = await fetch(
+      `https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd`
+    );
+
+    if(!response.ok){
+      throw new Error("Rates unavailable");
+    }
+
+    const data = await response.json();
+
+    rates = {};
+
+    COINS.forEach(coin => {
+      rates[coin.symbol] =
+        Number(data[coin.id]?.usd || 0);
+    });
+
+    localStorage.setItem(
+      RATES_KEY,
+      JSON.stringify(rates)
+    );
+
+    calculateExchange();
+  }catch(error){
+    console.error(error);
+
+    if(!Object.keys(rates).length){
+      document.getElementById("rateBox").textContent =
+        "Не удалось загрузить курс";
+    }
+  }
+}
+
+function bindEvents(){
+  document.getElementById("themeButton")
+    .addEventListener("click",() => {
+      const current =
+        localStorage.getItem(THEME_KEY) || "dark";
+
+      const next =
+        current === "dark" ? "light" : "dark";
+
+      localStorage.setItem(THEME_KEY,next);
+      applyTheme();
+    });
+
+  document.getElementById("refreshButton")
+    .addEventListener("click",async() => {
+      await loadRates();
+      showToast("Курс обновлён");
+    });
+
+  document.getElementById("fromAmount")
+    .addEventListener("input",calculateExchange);
+
+  document.getElementById("swapButton")
+    .addEventListener("click",swapCoins);
+
+  document.getElementById("exchangeButton")
+    .addEventListener("click",completeExchange);
+}
+
+function init(){
+  applyTheme();
+  loadWallet();
+
+  fromSelector = setupSelector(
+    "fromSelect",
+    fromSymbol,
+    value => {
+      fromSymbol = value;
+    }
+  );
+
+  toSelector = setupSelector(
+    "toSelect",
+    toSymbol,
+    value => {
+      toSymbol = value;
+    }
+  );
+
+  bindEvents();
+  loadRates();
+  calculateExchange();
+}
+
+init();
+</script>
+</body>
+</html>
